@@ -64,6 +64,7 @@ export default function CredlyPage() {
   return (
     <section>
       <div className="my-8 flex flex-col gap-8">
+        <CredlyBadge badgeId="5ce549a7-1f00-473c-8425-f4b7d6b91eda" />
         <CredlyBadge badgeId="cda4243a-be96-4e98-8122-895017173714" />
         <CredlyBadge badgeId="6ee7214c-659b-422d-aae8-9ae4d578ec23" />
       </div>
