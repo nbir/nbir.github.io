@@ -64,9 +64,9 @@ function slugify(str) {
     .replace(/\-\-+/g, '-') // Replace multiple - with single -
 }
 
-function createHeading(level) {
+function createHeading(level, prefix = '') {
   const Heading = ({ children }) => {
-    let slug = slugify(children)
+    let slug = prefix + slugify(children)
     return React.createElement(
       `h${level}`,
       { id: slug },
@@ -99,11 +99,26 @@ let components = {
   Table,
 }
 
-export function CustomMDX(props) {
+export function CustomMDX({
+  headingIdPrefix = '',
+  headingLevelOffset = 0,
+  ...props
+}: Parameters<typeof MDXRemote>[0] & {
+  headingIdPrefix?: string
+  headingLevelOffset?: number
+}) {
+  const headings = headingIdPrefix || headingLevelOffset
+    ? Object.fromEntries(
+        [1, 2, 3, 4, 5, 6].map((level) => [
+          `h${level}`,
+          createHeading(Math.min(6, level + headingLevelOffset), headingIdPrefix),
+        ])
+      )
+    : {}
   return (
     <MDXRemote
       {...props}
-      components={{ ...components, ...(props.components || {}) }}
+      components={{ ...components, ...headings, ...(props.components || {}) }}
     />
   )
 }
