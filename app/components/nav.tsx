@@ -9,7 +9,7 @@ export function Navbar() {
           className="flex flex-row items-start relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
           id="nav"
         >
-          <div className="flex flex-row space-x-0 pr-10 items-center">
+          <div className="flex flex-row flex-wrap space-x-0 items-center">
             <Link
               key="/"
               href="/"
@@ -29,6 +29,13 @@ export function Navbar() {
                   fillRule="evenodd"
                 />
               </svg>
+            </Link>
+            <Link
+              key="/books"
+              href="/books"
+              className="transition-all hover:text-neutral-800 dark:hover:text-neutral-100 flex items-center py-1 px-2 m-1"
+            >
+              <p className="ml-2 h-7">books</p>
             </Link>
             <Link
               key="linkedin"
