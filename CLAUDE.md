@@ -38,10 +38,10 @@ Two categories of posts, both stored as MDX with YAML frontmatter:
 - `/` — home page, renders `<BlogPosts />` (combined, date-sorted list)
 - `/blog/` — redirects to `/`
 - `/blog/[slug]` — renders a written post via `CustomMDX`; external posts are never routed here (they link out directly from the list)
-- `/books/` — reading journal index, newest year first
-- `/books/[year]` — yearly reading notes rendered via `CustomMDX`
+- `/books/` — consolidated reading journal, newest year first, with a sticky year navigation
+- `/books/[year]` — legacy static route redirecting to `/books#YYYY`
 - `/rss/route.ts` — RSS feed
-- `app/sitemap.ts` — written posts and reading journal pages are included in the sitemap; `baseUrl` is `https://nibir.me`
+- `app/sitemap.ts` — written posts and the consolidated reading journal are included in the sitemap; `baseUrl` is `https://nibir.me`
 
 ### Key component behaviour
 
@@ -57,5 +57,5 @@ Two categories of posts, both stored as MDX with YAML frontmatter:
 - One MDX file per year: `app/books/notes/YYYY.mdx` (no frontmatter).
 - Each book is a level-two heading (`## Book Title`), optionally followed by the author and one or two paragraphs of personal reflections. Longer entries are welcome.
 - Replace the placeholder when adding the first book. Preserve existing notes when adding a new book.
-- New four-digit year filenames are discovered automatically by the index, static route generation and sitemap.
+- New four-digit year filenames are discovered automatically by the consolidated journal, section navigation, and legacy static route generation.
 - Reading notes are website-only, separate from the blog feed and external posts; do not add Substack links by default.

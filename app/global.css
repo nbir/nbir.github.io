@@ -6,6 +6,7 @@
 }
 
 :root {
+  --nav-active: #171717;
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
   --sh-sign: #8996a3;
@@ -19,6 +20,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --nav-active: #fafafa;
     --sh-class: #4c97f8;
     --sh-identifier: white;
     --sh-keyword: #f47067;
@@ -30,7 +32,7 @@
 }
 
 html {
-  min-width: 360px;
+  min-width: 0;
 }
 
 .prose .anchor {
@@ -38,8 +40,7 @@ html {
 
   margin-left: -1em;
   padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
+  width: auto;
   cursor: pointer;
 }
 
@@ -143,4 +144,248 @@ table {
 
 .title {
   text-wrap: balance;
+}
+
+/* Narrow site shell with an optional contextual navigation column. */
+.site-shell {
+  width: calc(100% - 40px);
+  max-width: 800px;
+  margin: 32px auto 0;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.site-logo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 22px;
+  font-size: 15px;
+}
+
+.site-nav a {
+  color: #525252;
+  padding: 8px 0;
+  transition: color 150ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--nav-active);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.site-menu-toggle {
+  display: none;
+}
+
+.site-main {
+  min-width: 0;
+}
+
+.site-main > :not(.section-layout),
+.site-footer {
+  max-width: 620px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.section-layout {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-areas: "nav heading" "nav content";
+  column-gap: 40px;
+  row-gap: 32px;
+  line-height: 1.65;
+}
+
+.section-heading {
+  grid-area: heading;
+}
+
+.section-content {
+  grid-area: content;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.section-nav {
+  grid-area: nav;
+  position: sticky;
+  align-self: start;
+  top: 32px;
+  color: #737373;
+}
+
+.section-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section-nav a {
+  display: block;
+  border-left: 2px solid transparent;
+  padding: 4px 12px;
+}
+
+.section-nav a:hover,
+.section-nav a[aria-current="location"] {
+  color: var(--nav-active);
+  font-weight: 600;
+  border-color: var(--nav-active);
+}
+
+.book-year {
+  scroll-margin-top: 32px;
+}
+
+.book-year + .book-year {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.book-year-title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.books-notes h3 {
+  font-size: 17px;
+  margin: 20px 0 8px;
+  scroll-margin-top: 32px;
+}
+
+.books-notes > :first-child {
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header,
+  .book-year + .book-year {
+    border-color: #333;
+  }
+  .site-nav a,
+  .section-nav {
+    color: #a3a3a3;
+  }
+}
+
+@media (max-width: 767px) {
+  .site-shell {
+    margin-top: 16px;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    gap: 4px 16px;
+  }
+
+  .site-logo svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .site-menu-toggle {
+    display: inline-flex;
+    padding: 8px;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .site-nav[data-open="true"] {
+    display: flex;
+  }
+
+  .site-nav a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .section-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "nav" "content";
+    row-gap: 16px;
+  }
+
+  .section-nav {
+    top: 0;
+    z-index: 10;
+    min-width: 0;
+    background: white;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .section-nav ul {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 20px;
+  }
+
+  .section-nav a {
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 10px 2px;
+    white-space: nowrap;
+  }
+
+  .book-year,
+  .books-notes h3 {
+    scroll-margin-top: 80px;
+  }
+
+}
+
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  .section-nav {
+    background: black;
+    border-color: #333;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.section-layout) {
+    scroll-behavior: smooth;
+  }
 }

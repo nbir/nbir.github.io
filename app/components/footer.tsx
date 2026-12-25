@@ -3,7 +3,7 @@ import Link from 'next/link'
 export default function Footer() {
   return (
     <footer className="mb-16">
-      <div className="flex flex-row items-center font-sm mt-8 gap-x-4 text-neutral-600 dark:text-neutral-300">
+      <div className="flex flex-row flex-wrap items-center font-sm mt-8 gap-x-4 text-neutral-600 dark:text-neutral-300">
         <p>© {new Date().getFullYear()} Nibir Bora</p>
         <Link
           key="contact"
