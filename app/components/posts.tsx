@@ -46,8 +46,11 @@ function PostCard({ post, href, external }) {
   )
 }
 
-export function BlogPosts() {
+export function BlogPosts({ category }: { category: 'kubernetes' | 'other' }) {
   const allBlogs = [...getBlogPosts(), ...getExternalPosts()]
+    .filter((post) => category === 'kubernetes'
+      ? post.metadata.category === 'kubernetes'
+      : post.metadata.category !== 'kubernetes')
     .sort((a, b) =>
       new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt) ? -1 : 1
     )

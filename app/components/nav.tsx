@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 const links = [
+  { href: '/kubernetes', label: 'kubernetes', external: false },
+  { href: '/blog', label: 'blog', external: false },
   { href: '/books', label: 'books', external: false },
   { href: 'https://www.linkedin.com/in/nibirbora', label: 'linkedin', external: true },
   { href: '/rss', label: 'rss', external: true },
@@ -19,7 +21,7 @@ export function Navbar() {
   useEffect(() => setOpen(false), [pathname])
 
   return (
-    <header className="site-header">
+    <header className={pathname === '/' ? 'site-header site-header--sidebar' : 'site-header'}>
       <Link href="/" aria-label="Home" className="site-logo" onClick={() => setOpen(false)}>
         <svg
           xmlns="http://www.w3.org/2000/svg"

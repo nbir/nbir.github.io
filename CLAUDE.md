@@ -35,22 +35,24 @@ Two categories of posts, both stored as MDX with YAML frontmatter:
 
 ### Routing
 
-- `/` — home page, renders `<BlogPosts />` (combined, date-sorted list)
-- `/blog/` — redirects to `/`
+- `/` — home/about page with desktop sidebar navigation and responsive mobile menu
+- `/blog/` — date-sorted posts not categorized as Kubernetes
+- `/kubernetes/` — date-sorted Kubernetes articles and talks (`category: kubernetes` in frontmatter)
 - `/blog/[slug]` — renders a written post via `CustomMDX`; external posts are never routed here (they link out directly from the list)
 - `/books/` — consolidated reading journal, newest year first, with a sticky year navigation
 - `/books/[year]` — legacy static route redirecting to `/books#YYYY`
 - `/rss/route.ts` — RSS feed
-- `app/sitemap.ts` — written posts and the consolidated reading journal are included in the sitemap; `baseUrl` is `https://nibir.me`
+- `app/sitemap.ts` — written posts, blog/category indexes, and the consolidated reading journal are included in the sitemap; `baseUrl` is `https://nibir.me`
 
 ### Key component behaviour
 
-`app/components/posts.tsx` merges both post lists, sorts by `publishedAt` descending, and renders each entry differently: external posts (those with a `url` field) open in a new tab with an arrow icon; written posts link to `/blog/[slug]`.
+`app/components/posts.tsx` merges both post lists, filters by category, sorts by `publishedAt` descending, and renders each entry differently: external posts (those with a `url` field) open in a new tab with an arrow icon; written posts link to `/blog/[slug]`.
 
 ### Adding content
 
 - **New written post**: add `app/blog/posts/<slug>.mdx` with frontmatter `title`, `publishedAt` (YYYY-MM-DD), `summary`.
 - **New external post**: add `app/blog/external-posts/<slug>.mdx` with the same frontmatter plus `url`.
+- **Kubernetes post or talk**: add `category: kubernetes` to the frontmatter of a written or external post to list it on `/kubernetes/` rather than `/blog/`.
 
 ### Reading journal
 
