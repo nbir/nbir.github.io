@@ -298,6 +298,44 @@ table {
   }
 }
 
+/* The homepage uses the same narrow two-column proportions as the books page. */
+@media (min-width: 768px) {
+  .site-shell:has(> .site-header--sidebar) {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-areas: "nav content" ". footer";
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .site-header--sidebar {
+    grid-area: nav;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .site-header--sidebar .site-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .site-header--sidebar + .site-main {
+    grid-area: content;
+    padding-top: 24px;
+  }
+
+  .site-header--sidebar + .site-main + .site-footer {
+    grid-area: footer;
+    margin-inline: 0;
+  }
+}
+
 @media (max-width: 767px) {
   .site-shell {
     margin-top: 16px;
